@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background -->
+  <rect width="256" height="256" rx="48" fill="#0078D4"/>
+
+  <!-- Upload arrow -->
+  <path d="M128 48L176 96H148V160H108V96H80L128 48Z" fill="white"/>
+
+  <!-- WiFi/Signal waves (bottom) -->
+  <path d="M64 196C64 196 80 176 128 176C176 176 192 196 192 196" stroke="white" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M88 210C88 210 100 198 128 198C156 198 168 210 168 210" stroke="white" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="128" cy="224" r="8" fill="white" opacity="0.45"/>
+</svg>

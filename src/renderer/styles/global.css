@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Light mode scrollbar */
+:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Drag region for custom title bar */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Windows Fluent Design button */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-win font-medium text-white bg-win-blue hover:bg-win-blue-light active:bg-win-blue-dark transition-all text-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-win font-medium transition-all text-sm;
+  }
+
+  .dark .btn-secondary {
+    @apply text-white/80 bg-white/10 hover:bg-white/15 active:bg-white/20;
+  }
+
+  .btn-secondary:not(.dark *) {
+    @apply text-black/70 bg-black/5 hover:bg-black/10 active:bg-black/15;
+  }
+
+  .card {
+    @apply rounded-win-lg border transition-all;
+  }
+
+  .dark .card {
+    @apply bg-white/5 border-white/8;
+  }
+
+  .card:not(.dark *) {
+    @apply bg-black/3 border-black/8;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 rounded-win text-sm outline-none border transition-all;
+  }
+
+  .dark .input-field {
+    @apply bg-white/8 border-white/12 text-white placeholder-white/30 focus:border-win-blue/70 focus:bg-white/10;
+  }
+
+  .input-field:not(.dark *) {
+    @apply bg-black/5 border-black/12 text-black placeholder-black/30 focus:border-win-blue/70 focus:bg-white;
+  }
+}
+
+/* Protocol status dots */
+.status-dot-active {
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* File drop zone */
+.drop-zone-active {
+  @apply border-win-blue bg-win-blue/10;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Transfer progress animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
